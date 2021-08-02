@@ -5,12 +5,12 @@
   "main": "build/src/index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build-dev": "rimraf ./build && npm run copy-build && npm run watch",
+    "build-dev": "node init && rimraf ./build && npm run copy-build && npm run watch",
     "copy-build": "copyfiles .env* locales/i18n/*.json package.json* build",
-    "start": "set NODE_ENV=local && ts-node-dev build/src/index.js",
+    "start": "node init && set NODE_ENV=local && ts-node-dev build/src/index.js",
     "watch": "tsc -w",
-    "start:dev": "nodemon",
-    "dev": "nodemon build/src/index.js"
+    "start:dev": "node init && nodemon",
+    "dev": "node init && nodemon build/src/index.js"
   },
   "author": "Realloc Infotech",
   "license": "ISC",
@@ -28,6 +28,7 @@
     "dotenv": "^10.0.0",
     "express": "^4.17.1",
     "mongoose": "5.12.2",
+    "node-fetch": "^3.3.2",
     "nodemon": "^2.0.9",
     "reflect-metadata": "^0.1.13",
     "routing-controllers": "^0.9.0",
